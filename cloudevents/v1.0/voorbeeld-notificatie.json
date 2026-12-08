@@ -1,0 +1,18 @@
+{
+  "id": "e2d8c3c2-7453-4948-95c8-de86688461e5",
+  "source": "urn:nld:uzovi:5050:events:bemiddeling",
+  "specversion": "1.0",
+  "type": "nl.istandaarden.iwlz.bemiddeling.nieuwe-bemiddelingspecificatie",
+  "istdreceiver": "urn:nld:agb:12345678",
+  "datacontenttype": "application/json",
+  "dataschema": "https://istandaarden.github.io/generiek/cloudevents/v1.0/notificatie.schema.json",
+  "time": "2026-12-08T08:00:00Z",
+  "data": {
+    "subjectList": [
+      {
+        "subject": "Bemiddeling/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6",
+        "recordID": "Bemiddelingspecificatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://istandaarden.github.io/generiek/cloudevents/v1.0/common.schema.json",
+  "title": "Netwerkmodel CloudEvents - gedeelde definities",
+  "description": "Gedeelde definities voor de CloudEvents-envelop en de dataschema's voor notificaties en meldingen in het netwerkmodel. Dit schema valideert zelf geen berichten; de andere schema's verwijzen ernaar.",
+  "$defs": {
+    "uuid": {
+      "description": "UUID in kleine letters (in de praktijk versie 4).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "eventId": {
+      "description": "Unieke identificatie van het CloudEvent. Het id is een random UUID en heeft geen documentwaarde: het kan NIET gebruikt worden om een record op te vragen. De combinatie van source en id is uniek per gebeurtenis; bij een herhaalde aflevering wordt hetzelfde id gebruikt (zie RFC26288 §4.3.3).",
+      "$ref": "#/$defs/uuid"
+    },
+    "organisatieIdentifierCode": {
+      "description": "Code van de organisatie-identifier. agb: zorgaanbieder, kvk: ondernemer (nu voor het CIZ), oin: organisatie-identificatienummer (toekomstig voor het CIZ), uzovi: zorgkantoor.",
+      "type": "string",
+      "enum": ["agb", "kvk", "oin", "uzovi"]
+    },
+    "organisatieUrn": {
+      "description": "Identificatie van een organisatie als URN: urn:nld:<code organisatie-identifier>:<identificatie>. Gebruikt voor istdreceiver en melder, en gelijk aan onderdelen 1 t/m 3 van source.",
+      "type": "string",
+      "pattern": "^urn:nld:(agb|kvk|oin|uzovi):[0-9A-Za-z]+$",
+      "examples": ["urn:nld:agb:12345678", "urn:nld:uzovi:5151", "urn:nld:kvk:62253778"]
+    },
+    "sourceUrn": {
+      "description": "Bron van het CloudEvent: urn:nld:<code organisatie-identifier>:<identificatie>:events:<context>. De context is bij een notificatie het register waarin de wijziging plaatsvond (bijv. indicatie, bemiddeling, levering) en bij een melding de vaste waarde 'melding'.",
+      "type": "string",
+      "pattern": "^urn:nld:(agb|kvk|oin|uzovi):[0-9A-Za-z]+:events:[a-z]+$",
+      "examples": ["urn:nld:kvk:62253778:events:indicatie", "urn:nld:uzovi:5151:events:melding"]
+    },
+    "notificatieSourceUrn": {
+      "description": "Source van een notificatie: het vijfde segment is een register (niet 'melding'). Het register MOET gelijk zijn aan het register in type; die vergelijking kan JSON Schema niet uitvoeren en wordt door de PEP gecontroleerd.",
+      "allOf": [
+        { "$ref": "#/$defs/sourceUrn" },
+        { "not": { "pattern": ":events:melding$" } }
+      ]
+    },
+    "meldingSourceUrn": {
+      "description": "Source van een melding: het vijfde segment is altijd 'melding'.",
+      "allOf": [
+        { "$ref": "#/$defs/sourceUrn" },
+        { "pattern": ":events:melding$" }
+      ]
+    },
+    "eventType": {
+      "description": "CloudEvents-type: nl.istandaarden.<domein>.<register>.<event>. Het domein geeft aan volgens welke afspraken het event is opgesteld (bijv. iwlz); het register waarop het event betrekking heeft (bijv. indicatie).",
+      "type": "string",
+      "pattern": "^nl\\.istandaarden\\.[a-z]+\\.[a-z]+\\.[a-z0-9]+(-[a-z0-9]+)*$",
+      "examples": ["nl.istandaarden.iwlz.bemiddeling.nieuwe-bemiddelingspecificatie", "nl.istandaarden.iwlz.indicatie.foutmelding"]
+    },
+    "meldingEventType": {
+      "description": "CloudEvents-type van een melding: eindigt op '.foutmelding'.",
+      "allOf": [
+        { "$ref": "#/$defs/eventType" },
+        { "pattern": "\\.foutmelding$" }
+      ]
+    },
+    "notificatieEventType": {
+      "description": "CloudEvents-type van een notificatie: elk type dat geen melding is.",
+      "allOf": [
+        { "$ref": "#/$defs/eventType" },
+        { "not": { "pattern": "\\.foutmelding$" } }
+      ]
+    },
+    "recordReferentie": {
+      "description": "Verwijzing naar een record in een register: <Recordtype>/<UUID>.",
+      "type": "string",
+      "pattern": "^[A-Za-z]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "examples": ["WlzIndicatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6", "Bemiddelingspecificatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"]
+    },
+    "foutcode": {
+      "description": "Foutcode volgens de afspraken van het domein (bijv. iWlz-foutcode IRG0012). Patroon afgeleid van de huidige iWlz-foutcodes; te controleren tegen de volledige lijst.",
+      "type": "string",
+      "pattern": "^[A-Z]{3}[0-9]{4}$",
+      "examples": ["IRG0012"]
+    }
+  }
+}

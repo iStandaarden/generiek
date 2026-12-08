@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://istandaarden.github.io/generiek/cloudevents/v1.0/melding.schema.json",
+  "title": "Netwerkmodel melding (data)",
+  "description": "Schema voor het attribuut data van een (fout)melding in het netwerkmodel. Een melding gaat van een raadpleger naar de bronhouder van het record waarin een fout is geconstateerd. Afzender, ontvanger, type en tijdstip staan in de CloudEvents-attributen source, istdreceiver, type en time. Het CloudEvents-id is een random UUID en kan niet gebruikt worden om een record op te vragen.",
+  "type": "object",
+  "properties": {
+    "melder": {
+      "description": "De organisatie die de fout heeft geconstateerd. MOET aanwezig zijn als de melder een andere organisatie is dan de afzender in source; anders afwezig. (Vervangt ontvangerKenmerk bij meldingen.)",
+      "$ref": "common.schema.json#/$defs/organisatieUrn"
+    },
+    "subjectList": {
+      "description": "Lijst met geconstateerde fouten.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "description": "De foutcode van de geconstateerde fout.",
+            "$ref": "common.schema.json#/$defs/foutcode"
+          },
+          "recordID": {
+            "description": "Het record waarin de fout is geconstateerd.",
+            "$ref": "common.schema.json#/$defs/recordReferentie"
+          }
+        },
+        "required": ["subject", "recordID"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["subjectList"],
+  "additionalProperties": false
+}

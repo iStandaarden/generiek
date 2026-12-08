@@ -1,0 +1,19 @@
+{
+  "id": "6f1c2a9e-3b7d-4e0a-9c55-2d8f1e4b7a10",
+  "source": "urn:nld:kvk:62253778:events:indicatie",
+  "specversion": "1.0",
+  "type": "nl.istandaarden.iwlz.indicatie.nieuwe-indicatie",
+  "istdreceiver": "urn:nld:uzovi:5151",
+  "istdsubscription": "b3e7a2c4-91f0-4d6b-8a2e-5c7f0d9e1a33",
+  "datacontenttype": "application/json",
+  "dataschema": "https://istandaarden.github.io/generiek/cloudevents/v1.0/notificatie.schema.json",
+  "time": "2026-12-08T08:00:00.123Z",
+  "data": {
+    "subjectList": [
+      {
+        "subject": "WlzIndicatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6",
+        "recordID": "WlzIndicatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"
+      }
+    ]
+  }
+}

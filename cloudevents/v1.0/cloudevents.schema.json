@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://istandaarden.github.io/generiek/cloudevents/v1.0/cloudevents.schema.json",
+  "title": "Netwerkmodel CloudEvent (envelop)",
+  "description": "Schema voor een volledig CloudEvent (structured content mode, application/cloudevents+json) in het netwerkmodel, volgens het NL GOV profile for CloudEvents 1.1 en RFC26288. Beschrijft de context attributes, inclusief de iStandaarden-extensies istdreceiver en istdsubscription, en koppelt data aan het juiste dataschema. Niet door dit schema te controleren (wel door de PEP): het register in source is bij een notificatie gelijk aan het register in type; source en istdreceiver passen bij de identiteit uit het access token.",
+  "type": "object",
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/eventId" },
+    "source": { "$ref": "common.schema.json#/$defs/sourceUrn" },
+    "specversion": {
+      "description": "Versie van de CloudEvents-specificatie.",
+      "const": "1.0"
+    },
+    "type": { "$ref": "common.schema.json#/$defs/eventType" },
+    "istdreceiver": {
+      "description": "Extensie (iStandaarden): de organisatie voor wie het CloudEvent bestemd is. Vervangt ontvangerID en ontvangerIDType.",
+      "$ref": "common.schema.json#/$defs/organisatieUrn"
+    },
+    "istdsubscription": {
+      "description": "Extensie (iStandaarden): het abonnement waaruit dit CloudEvent voortkomt. Alleen bij vrijwillige notificaties; vervangt ontvangerKenmerk bij notificaties. Formaat aangenomen als UUID; nog te bevestigen.",
+      "$ref": "common.schema.json#/$defs/uuid"
+    },
+    "datacontenttype": {
+      "description": "Inhoudstype van data.",
+      "const": "application/json"
+    },
+    "dataschema": {
+      "description": "Schema waaraan data voldoet: het notificatieschema of het meldingenschema.",
+      "type": "string",
+      "format": "uri",
+      "enum": [
+        "https://istandaarden.github.io/generiek/cloudevents/v1.0/notificatie.schema.json",
+        "https://istandaarden.github.io/generiek/cloudevents/v1.0/melding.schema.json"
+      ]
+    },
+    "time": {
+      "description": "Het moment waarop het CloudEvent is aangemaakt (niet het moment van de onderliggende gebeurtenis). RFC 3339; milliseconden toegestaan als decimale fractie.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "data": {
+      "description": "De notificatie of melding; gevalideerd tegen het schema in dataschema (zie de voorwaarden hieronder).",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "specversion",
+    "type",
+    "istdreceiver",
+    "datacontenttype",
+    "dataschema",
+    "time",
+    "data"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": { "type": { "$ref": "common.schema.json#/$defs/meldingEventType" } },
+    "required": ["type"]
+  },
+  "then": {
+    "description": "Melding",
+    "properties": {
+      "source": { "$ref": "common.schema.json#/$defs/meldingSourceUrn" },
+      "dataschema": { "const": "https://istandaarden.github.io/generiek/cloudevents/v1.0/melding.schema.json" },
+      "data": { "$ref": "melding.schema.json" }
+    },
+    "not": { "required": ["istdsubscription"] }
+  },
+  "else": {
+    "description": "Notificatie",
+    "properties": {
+      "source": { "$ref": "common.schema.json#/$defs/notificatieSourceUrn" },
+      "dataschema": { "const": "https://istandaarden.github.io/generiek/cloudevents/v1.0/notificatie.schema.json" },
+      "data": { "$ref": "notificatie.schema.json" }
+    }
+  }
+}

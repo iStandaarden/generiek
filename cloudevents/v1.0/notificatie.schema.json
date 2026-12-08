@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://istandaarden.github.io/generiek/cloudevents/v1.0/notificatie.schema.json",
+  "title": "Netwerkmodel notificatie (data)",
+  "description": "Schema voor het attribuut data van een notificatie in het netwerkmodel. Afzender, ontvanger, eventType en tijdstip staan niet in data maar in de CloudEvents-attributen source, istdreceiver, type en time. Het CloudEvents-id is een random UUID en kan niet gebruikt worden om een record op te vragen.",
+  "type": "object",
+  "properties": {
+    "subjectList": {
+      "description": "Lijst met de records waarop de notificatie betrekking heeft. De ontvanger kan deze records raadplegen bij de bronhouder.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "description": "Het onderwerp (het hoofdrecord) waaronder het gewijzigde record valt.",
+            "$ref": "common.schema.json#/$defs/recordReferentie"
+          },
+          "recordID": {
+            "description": "Het record dat is aangemaakt, gewijzigd of verwijderd.",
+            "$ref": "common.schema.json#/$defs/recordReferentie"
+          }
+        },
+        "required": ["subject", "recordID"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["subjectList"],
+  "additionalProperties": false
+}

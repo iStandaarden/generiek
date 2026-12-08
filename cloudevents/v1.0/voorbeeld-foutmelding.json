@@ -1,0 +1,18 @@
+{
+  "id": "0a4d8e2f-7c13-4b6a-b9d1-8e3f5a2c6d47",
+  "source": "urn:nld:uzovi:5151:events:melding",
+  "specversion": "1.0",
+  "type": "nl.istandaarden.iwlz.indicatie.foutmelding",
+  "istdreceiver": "urn:nld:kvk:62253778",
+  "datacontenttype": "application/json",
+  "dataschema": "https://istandaarden.github.io/generiek/cloudevents/v1.0/melding.schema.json",
+  "time": "2026-12-08T08:00:00Z",
+  "data": {
+    "subjectList": [
+      {
+        "subject": "IRG0012",
+        "recordID": "WlzIndicatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"
+      }
+    ]
+  }
+}
