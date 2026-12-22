@@ -71,9 +71,9 @@
       "examples": ["WlzIndicatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6", "Bemiddelingspecificatie/ef88ce35-58fa-4e6d-ac7a-6e298dd211d6"]
     },
     "foutcode": {
-      "description": "Foutcode volgens de afspraken van het domein (bijv. iWlz-foutcode IRG0012). Patroon afgeleid van de huidige iWlz-foutcodes; te controleren tegen de volledige lijst.",
+      "description": "Foutcode volgens de afspraken van het domein (bijv. iWlz-foutcode IRG0012).",
       "type": "string",
-      "pattern": "^[A-Z]{3}[0-9]{4}$",
+      "minLength": 1,
       "examples": ["IRG0012"]
     }
   }
